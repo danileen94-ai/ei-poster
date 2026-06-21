@@ -1,0 +1,138 @@
+/* 1. Import the bold font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+/* 2. Color Palette & Global Reset */
+:root {
+    --bg-color-main: #13243a;
+    --bg-color-alt: #0a1320; 
+    --text-color-dark: #3b4e66; /* Cold unlit text color */
+    --text-color-lit: #ff5722;  /* Bright orange lit text color */
+    --ball-outer: #ffcc00;
+    --ball-inner: #fff3b0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color-main);
+    font-family: 'Anton', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3. Poster Canvas Layout */
+#poster {
+    position: relative;
+    width: 90vmin; 
+    height: calc(90vmin * (16 / 9)); /* 9:16 portrait ratio */
+    background-color: var(--bg-color-alt);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5% 0;
+    border-radius: 4px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.7);
+}
+
+/* Vintage Grain Overlay Effect */
+#poster::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+    background-size: 200px 200px;
+    opacity: 0.12;
+    mix-blend-mode: color-burn;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 4. Typography Styling */
+.poster-text-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 0 8%;
+    z-index: 1;
+}
+
+.poster-line {
+    font-size: 14vmin;
+    text-transform: uppercase;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    margin: 0;
+    user-select: none;
+    position: relative;
+}
+
+/* The lighting mask base (unlit text) */
+.poster-line.light-mask {
+    color: var(--text-color-dark);
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+}
+
+/* The overlay text (reveals bright orange color within the mask area) */
+.poster-line.light-mask::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--text-color-lit);
+    z-index: -1;
+}
+
+/* Small citation text elements */
+.poster-citations {
+    font-size: 2.2vmin;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10%;
+    color: rgba(103, 126, 153, 0.4);
+    font-family: Arial, sans-serif;
+    z-index: 1;
+}
+
+/* 5. Glowing Interactive Sphere */
+#glowing-ball {
+    position: absolute;
+    width: 16vmin;
+    height: 16vmin;
+    border-radius: 50%;
+    top: 10%;
+    right: 10%;
+    background-color: var(--ball-inner);
+    background-image: radial-gradient(circle, var(--ball-inner) 20%, var(--ball-outer) 70%);
+    box-shadow: 
+        0 0 25px rgba(255, 204, 0, 0.9),
+        0 0 60px rgba(255, 204, 0, 0.6),
+        0 0 120px rgba(255, 204, 0, 0.3);
+    cursor: grab;
+    transition: transform 0.05s linear;
+    z-index: 100;
+}
+
+#glowing-ball:hover {
+    transform: scale(1.05);
+}
+
+#glowing-ball.dragging {
+    cursor: grabbing;
+    transform: scale(0.98);
+}
